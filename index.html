@@ -121,14 +121,28 @@ header > .home-quick-links { grid-column: 1 / -1; display: flex; flex-wrap: wrap
 .home-quick-links a:hover { background: linear-gradient(145deg, #d3dfd6, #f8fcf7); }
 @media (max-width: 560px) { header > .home-quick-links { justify-content: flex-start; } }
 
-/* GitHub edition: home cards in the same deep blue / gold / violet style as the list pages */
-#explore > .cards > section.card{background:linear-gradient(125deg,#739bb6 0%,#a8c3d5 62%,#dbe6ec 100%);border-color:#6d8ca2;border-left-color:#355f7a;box-shadow:inset 5px 5px 11px #304f6a55,inset -4px -4px 10px #ffffff80,0 6px 14px #243f5030;color:#142f43}
-#explore > .cards > section.card:nth-child(3n+2){background:linear-gradient(125deg,#ae895a 0%,#d0b58e 62%,#eee0c9 100%);border-color:#a18459;border-left-color:#79582c}
-#explore > .cards > section.card:nth-child(3n){background:linear-gradient(125deg,#9382ad 0%,#b9accd 62%,#e2dbe9 100%);border-color:#8b789f;border-left-color:#624979}
-#explore > .cards > section.card .number{color:#263f50}
-#explore > .cards > section.card p{color:#1d3a4d}
-#explore > .cards > section.card:hover{border-color:#304e65;box-shadow:inset 5px 5px 11px #304f6a55,inset -4px -4px 10px #ffffff80,0 10px 22px #243f5040}
-#explore > .cards > section.card .publication-links a{background:linear-gradient(120deg,#f4f8fb,#ffffff);border:1px solid #9fb6c6;border-left:4px solid #355f7a;color:#142f43;box-shadow:inset 2px 2px 5px #6c829830,inset -2px -2px 6px #fff,0 3px 8px #243f5022}
+/* GitHub edition: one colour per collection */
+#explore > .cards > section.card{box-shadow:inset 5px 5px 11px #1e344555,inset -4px -4px 10px #ffffff80,0 6px 14px #243f5030;color:#142f43}
+#explore > .cards > section.card .number{color:#1e3342;letter-spacing:.14em}
+#explore > .cards > section.card p{color:#1b3344}
+#explore > .cards > section.card:hover{transform:translateY(-4px);box-shadow:inset 5px 5px 11px #1e344555,inset -4px -4px 10px #ffffff80,0 12px 24px #243f5045}
+#explore > .cards > section.card .publication-links a{background:linear-gradient(120deg,#ffffff,#f6f8fa);border:1px solid #b9c7d2;color:#142f43;box-shadow:inset 2px 2px 5px #6c829826,inset -2px -2px 6px #fff,0 3px 8px #243f5022}
+#explore > .cards > section.card:nth-child(1){background:linear-gradient(125deg,#3f8f8a 0%,#8cc3bd 58%,#e3f2ef 100%);border-color:#5f9f99;border-left-color:#21625d}
+#explore > .cards > section.card:nth-child(1) .publication-links a{border-left:4px solid #21625d}
+#explore > .cards > section.card:nth-child(2){background:linear-gradient(125deg,#b8872f 0%,#dbbb7c 58%,#f7ead0 100%);border-color:#b08a45;border-left-color:#7d5a17}
+#explore > .cards > section.card:nth-child(2) .publication-links a{border-left:4px solid #7d5a17}
+#explore > .cards > section.card:nth-child(3){background:linear-gradient(125deg,#4a6fa8 0%,#9db5da 58%,#e2eaf6 100%);border-color:#6a88b6;border-left-color:#2c4d80}
+#explore > .cards > section.card:nth-child(3) .publication-links a{border-left:4px solid #2c4d80}
+#explore > .cards > section.card:nth-child(4){background:linear-gradient(125deg,#8a5fa6 0%,#c0a3d3 58%,#efe5f5 100%);border-color:#9a78b2;border-left-color:#5f3a7b}
+#explore > .cards > section.card:nth-child(4) .publication-links a{border-left:4px solid #5f3a7b}
+#explore > .cards > section.card:nth-child(5){background:linear-gradient(125deg,#b8743f 0%,#ddb08a 58%,#f7e6d8 100%);border-color:#b5855c;border-left-color:#844b1f}
+#explore > .cards > section.card:nth-child(5) .publication-links a{border-left:4px solid #844b1f}
+#explore > .cards > section.card:nth-child(6){background:linear-gradient(125deg,#5d6f86 0%,#a7b4c5 58%,#e7ecf2 100%);border-color:#7d8ca0;border-left-color:#3b4b61}
+#explore > .cards > section.card:nth-child(6) .publication-links a{border-left:4px solid #3b4b61}
+#explore > .cards > section.card:nth-child(7){background:linear-gradient(125deg,#b04f4f 0%,#dc9b98 58%,#f8e3e1 100%);border-color:#b77370;border-left-color:#7f2c2c}
+#explore > .cards > section.card:nth-child(7) .publication-links a{border-left:4px solid #7f2c2c}
+#explore > .cards > section.card:nth-child(8){background:linear-gradient(125deg,#5b8452 0%,#a7c69c 58%,#e6f1e1 100%);border-color:#7b9b72;border-left-color:#3a5f32}
+#explore > .cards > section.card:nth-child(8) .publication-links a{border-left:4px solid #3a5f32}
 </style>
 </head>
 <body>
