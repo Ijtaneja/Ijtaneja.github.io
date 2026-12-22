@@ -111,6 +111,35 @@ header{grid-template-columns:minmax(0,1fr) 360px;min-height:400px}
   box-shadow: inset 5px 5px 12px #4c6c8450,inset -5px -5px 12px #ffffffb3;
 }
 .cards > #animated-work-card h3 { margin: 0; }
+/* GitHub edition colour system */
+header.recessed{border-left-color:#7d5a17}
+main #explore .cards > section#animated-work-card{background:linear-gradient(125deg,#b8872f,#dbbb7c 60%,#f7ead0);border-color:#b08a45;border-left-color:#7d5a17;color:#0f2633}
+main #explore .cards > section#animated-work-card h3{color:#0f2633}
+.animation-family-title{background:linear-gradient(125deg,#dbbb7c,#f7ead0 70%,#fffaf2);border-color:#b08a45;border-left-color:#7d5a17}
+.animation-card{box-shadow:inset 5px 5px 11px #1e344555,inset -4px -4px 10px #ffffff80,0 6px 14px #243f5030;color:#142f43}
+.animation-card:hover{transform:translateY(-3px);box-shadow:inset 5px 5px 11px #1e344555,inset -4px -4px 10px #ffffff80,0 10px 20px #243f5045}
+.animation-card .number,.animation-card h5,.animation-card .open,.animation-card .animation-video-count{color:#142f43}
+.animation-subgroup.c0 .animation-card,.animation-subgroup.c0 .animation-card:nth-child(n){background:linear-gradient(125deg,#3f8f8a 0%,#8cc3bd 58%,#e3f2ef 100%);border-color:#5f9f99;border-left-color:#21625d}
+.animation-subgroup.c0 .animation-subgroup-title{color:#21625d;border-left:4px solid #21625d;padding-left:10px}
+.animation-subgroup.c1 .animation-card,.animation-subgroup.c1 .animation-card:nth-child(n){background:linear-gradient(125deg,#b8872f 0%,#dbbb7c 58%,#f7ead0 100%);border-color:#b08a45;border-left-color:#7d5a17}
+.animation-subgroup.c1 .animation-subgroup-title{color:#7d5a17;border-left:4px solid #7d5a17;padding-left:10px}
+.animation-subgroup.c2 .animation-card,.animation-subgroup.c2 .animation-card:nth-child(n){background:linear-gradient(125deg,#4a6fa8 0%,#9db5da 58%,#e2eaf6 100%);border-color:#6a88b6;border-left-color:#2c4d80}
+.animation-subgroup.c2 .animation-subgroup-title{color:#2c4d80;border-left:4px solid #2c4d80;padding-left:10px}
+.animation-subgroup.c3 .animation-card,.animation-subgroup.c3 .animation-card:nth-child(n){background:linear-gradient(125deg,#8a5fa6 0%,#c0a3d3 58%,#efe5f5 100%);border-color:#9a78b2;border-left-color:#5f3a7b}
+.animation-subgroup.c3 .animation-subgroup-title{color:#5f3a7b;border-left:4px solid #5f3a7b;padding-left:10px}
+.animation-subgroup.c4 .animation-card,.animation-subgroup.c4 .animation-card:nth-child(n){background:linear-gradient(125deg,#b8743f 0%,#ddb08a 58%,#f7e6d8 100%);border-color:#b5855c;border-left-color:#844b1f}
+.animation-subgroup.c4 .animation-subgroup-title{color:#844b1f;border-left:4px solid #844b1f;padding-left:10px}
+.animation-subgroup.c5 .animation-card,.animation-subgroup.c5 .animation-card:nth-child(n){background:linear-gradient(125deg,#5d6f86 0%,#a7b4c5 58%,#e7ecf2 100%);border-color:#7d8ca0;border-left-color:#3b4b61}
+.animation-subgroup.c5 .animation-subgroup-title{color:#3b4b61;border-left:4px solid #3b4b61;padding-left:10px}
+.animation-subgroup.c6 .animation-card,.animation-subgroup.c6 .animation-card:nth-child(n){background:linear-gradient(125deg,#b04f4f 0%,#dc9b98 58%,#f8e3e1 100%);border-color:#b77370;border-left-color:#7f2c2c}
+.animation-subgroup.c6 .animation-subgroup-title{color:#7f2c2c;border-left:4px solid #7f2c2c;padding-left:10px}
+.animation-subgroup.c7 .animation-card,.animation-subgroup.c7 .animation-card:nth-child(n){background:linear-gradient(125deg,#5b8452 0%,#a7c69c 58%,#e6f1e1 100%);border-color:#7b9b72;border-left-color:#3a5f32}
+.animation-subgroup.c7 .animation-subgroup-title{color:#3a5f32;border-left:4px solid #3a5f32;padding-left:10px}
+header .publication-links a[href="/recreating-numbers.html"]{background:linear-gradient(125deg,#3f8f8a,#8cc3bd 58%,#e3f2ef);border-color:#5f9f99;border-left-color:#21625d}
+header .publication-links a[href="/magic-squares.html"]{background:linear-gradient(125deg,#b8872f,#dbbb7c 58%,#f7ead0);border-color:#b08a45;border-left-color:#7d5a17}
+header .publication-links a[href="/animated-videos.html"]{background:linear-gradient(125deg,#4a6fa8,#9db5da 58%,#e2eaf6);border-color:#6a88b6;border-left-color:#2c4d80}
+header .publication-links a[href="/posters.html"]{background:linear-gradient(125deg,#8a5fa6,#c0a3d3 58%,#efe5f5);border-color:#9a78b2;border-left-color:#5f3a7b}
+header .publication-links a[href="/"]{background:linear-gradient(125deg,#5d6f86,#a7b4c5 58%,#e7ecf2);border-color:#7d8ca0;border-left-color:#3b4b61}
 </style>
 </head>
 <body>
@@ -119,46 +148,46 @@ header{grid-template-columns:minmax(0,1fr) 360px;min-height:400px}
 <section id="explore" aria-label="Generators"><div class="cards">
 <section id="animated-work-card" class="card animation-heading-card" aria-labelledby="gen-title" style="--wash:#dce7f0;--accent:#477a96"><h3 id="gen-title">Magic Squares · 55 Generators</h3></section>
 <section class="card animation-family" aria-labelledby="fam0"><h4 class="animation-family-title" id="fam0">Magic Squares</h4>
-<section class="animation-subgroup" aria-labelledby="fam0-0"><h4 id="fam0-0" class="animation-subgroup-title">Concentric, Cornered, Cyclic and Sandwich Type Magic Squares</h4><div class="animation-card-grid">
+<section class="animation-subgroup c1" aria-labelledby="fam0-0"><h4 id="fam0-0" class="animation-subgroup-title">Concentric, Cornered, Cyclic and Sandwich Type Magic Squares</h4><div class="animation-card-grid">
 <a class="animation-card" href="https://magic-squares.ijtaneja.chatgpt.site/generators/concentric-magic-square-generator.html"><span class="number">01</span><h5>Concentric Magic Square Generator</h5><p class="animation-video-count">Create nested magic squares whose successive borders preserve their own magic structure.</p><span class="open">Open generator <span aria-hidden="true">↗</span></span></a>
 <a class="animation-card" href="https://magic-squares.ijtaneja.chatgpt.site/generators/cornered-magic-square-generator.html"><span class="number">02</span><h5>Cornered Magic Square Generator</h5><p class="animation-video-count">Generate magic-square constructions with structured corner groups and verified common sums.</p><span class="open">Open generator <span aria-hidden="true">↗</span></span></a>
 <a class="animation-card" href="https://magic-squares.ijtaneja.chatgpt.site/generators/cyclic-or-sandwich-generator.html"><span class="number">03</span><h5>Cyclic or Sandwich-Type Magic Square Generator</h5><p class="animation-video-count">Build even- and odd-order magic squares using cyclic or sandwich-type border arrangements.</p><span class="open">Open generator <span aria-hidden="true">↗</span></span></a>
 </div></section>
-<section class="animation-subgroup" aria-labelledby="fam0-1"><h4 id="fam0-1" class="animation-subgroup-title">Striped Magic Squares</h4><div class="animation-card-grid">
+<section class="animation-subgroup c2" aria-labelledby="fam0-1"><h4 id="fam0-1" class="animation-subgroup-title">Striped Magic Squares</h4><div class="animation-card-grid">
 <a class="animation-card" href="https://magic-squares.ijtaneja.chatgpt.site/generators/cyclic-or-sandwich-striped-generator.html"><span class="number">04</span><h5>Cyclic or Sandwich Striped Generator</h5><p class="animation-video-count">Explore striped and semi-striped cyclic or sandwich-type constructions for even and odd orders.</p><span class="open">Open generator <span aria-hidden="true">↗</span></span></a>
 <a class="animation-card" href="https://magic-squares.ijtaneja.chatgpt.site/generators/direct-strips-magic-square-generator.html"><span class="number">05</span><h5>Direct Strips Magic Square Generator</h5><p class="animation-video-count">Construct magic squares with the direct strips method.</p><span class="open">Open generator <span aria-hidden="true">↗</span></span></a>
 <a class="animation-card" href="https://magic-squares.ijtaneja.chatgpt.site/generators/direct-semi-striped-magic-squares-generator.html"><span class="number">06</span><h5>Direct Semi-Striped Magic Squares Generator</h5><p class="animation-video-count">Build odd-order squares from full-width three-row and two-row magic rectangles.</p><span class="open">Open generator <span aria-hidden="true">↗</span></span></a>
 <a class="animation-card" href="https://magic-squares.ijtaneja.chatgpt.site/generators/striped-semi-striped-cornered-magic-squares-generator.html"><span class="number">07</span><h5>Striped and Semi-Striped Cornered Magic Squares Generator</h5><p class="animation-video-count">Generate striped and semi-striped cornered magic squares for even and odd orders.</p><span class="open">Open generator <span aria-hidden="true">↗</span></span></a>
 </div></section>
-<section class="animation-subgroup" aria-labelledby="fam0-2"><h4 id="fam0-2" class="animation-subgroup-title">Multiple Blocks Magic Squares</h4><div class="animation-card-grid">
+<section class="animation-subgroup c3" aria-labelledby="fam0-2"><h4 id="fam0-2" class="animation-subgroup-title">Multiple Blocks Magic Squares</h4><div class="animation-card-grid">
 <a class="animation-card" href="https://magic-squares.ijtaneja.chatgpt.site/generators/multi-magic-square-generator-orders-3-12.html"><span class="number">08</span><h5>Multi-Magic Square Generator</h5><p class="animation-video-count">Explore sequential-entry magic squares across orders 3 to 12.</p><span class="open">Open generator <span aria-hidden="true">↗</span></span></a>
 <a class="animation-card" href="https://magic-squares.ijtaneja.chatgpt.site/generators/multi-magic-square-generator-orders-13-24.html"><span class="number">09</span><h5>Multi-Magic Square Generator</h5><p class="animation-video-count">Explore sequential-entry magic squares across orders 13 to 24.</p><span class="open">Open generator <span aria-hidden="true">↗</span></span></a>
 <a class="animation-card" href="https://magic-squares.ijtaneja.chatgpt.site/generators/multiple-blocks-magic-squares-generator-3x3-to-14x14.html"><span class="number">10</span><h5>Multiple Blocks Magic Squares Generator</h5><p class="animation-video-count">Explore magic squares with blocks from 3×3 to 14×14 in one generator.</p><span class="open">Open generator <span aria-hidden="true">↗</span></span></a>
 <a class="animation-card" href="https://magic-squares.ijtaneja.chatgpt.site/generators/equal-sum-strips-magic-squares-generator-orders-12-108.html"><span class="number">11</span><h5>Equal-Sums Strips Magic Square Generator</h5><p class="animation-video-count">Orders 8-108; small rectangular strips, orientations, Excel exports and research references.</p><span class="open">Open generator <span aria-hidden="true">↗</span></span></a>
 <a class="animation-card" href="https://magic-squares.ijtaneja.chatgpt.site/generators/prime-and-double-prime-orders-nested-block-magic-squares-generator-10to108.html"><span class="number">12</span><h5>Prime and Double Prime Orders - Nested Block Magic Squares</h5><p class="animation-video-count">Orders 10-108; concentric and cyclic borders with expanded inner-block arrangements.</p><span class="open">Open generator <span aria-hidden="true">↗</span></span></a>
 </div></section>
-<section class="animation-subgroup" aria-labelledby="fam0-3"><h4 id="fam0-3" class="animation-subgroup-title">Blockwise Different Style Magic Squares With Illustrations: Orders 3 to 5000</h4><div class="animation-card-grid">
+<section class="animation-subgroup c4" aria-labelledby="fam0-3"><h4 id="fam0-3" class="animation-subgroup-title">Blockwise Different Style Magic Squares With Illustrations: Orders 3 to 5000</h4><div class="animation-card-grid">
 <a class="animation-card" href="https://magic-squares.ijtaneja.chatgpt.site/generators/blockwise-magic-generator-orders-03-12.html"><span class="number">13</span><h5>Blockwise Magic Generator · Orders 3–12</h5><p class="animation-video-count">Includes magic squares of orders 3 to 5000.</p><span class="open">Open generator <span aria-hidden="true">↗</span></span></a>
 <a class="animation-card" href="https://magic-squares.ijtaneja.chatgpt.site/generators/blockwise-magic-generator-orders-13-24.html"><span class="number">14</span><h5>Blockwise Magic Generator · Orders 13–24</h5><p class="animation-video-count">Includes magic squares of orders 13 to 5000.</p><span class="open">Open generator <span aria-hidden="true">↗</span></span></a>
 </div></section>
-<section class="animation-subgroup" aria-labelledby="fam0-4"><h4 id="fam0-4" class="animation-subgroup-title">Upside-Down, Mirror Looking and Water-Reflection Magic Squares</h4><div class="animation-card-grid">
+<section class="animation-subgroup c5" aria-labelledby="fam0-4"><h4 id="fam0-4" class="animation-subgroup-title">Upside-Down, Mirror Looking and Water-Reflection Magic Squares</h4><div class="animation-card-grid">
 <a class="animation-card" href="https://magic-squares.ijtaneja.chatgpt.site/generators/combined-water-reflection-upside-down-mirror-looking.html"><span class="number">15</span><h5>Water Reflection, Upside-Down &amp; Mirror Looking Magic Squares Generator</h5><p class="animation-video-count">Orders 3–25: choose water reflection, upside-down, or all three transformations; verify sums and export squares side by side in Excel.</p><span class="open">Open generator <span aria-hidden="true">↗</span></span></a>
 <a class="animation-card" href="https://magic-squares.ijtaneja.chatgpt.site/generators/water-reflection-magic-squares-generator.html"><span class="number">16</span><h5>Water-Reflection Magic Squares Generator-2</h5><p class="animation-video-count">Explore water-reflection magic squares for orders 3-40, with digit-family choices, water flips, verification and Excel downloads.</p><span class="open">Open generator <span aria-hidden="true">↗</span></span></a>
 <a class="animation-card" href="https://magic-squares.ijtaneja.chatgpt.site/generators/upside-down-mirror-magic-squares-generator-2.html"><span class="number">17</span><h5>Upside-Down and Mirror Looking Magic Squares Generator-2</h5><p class="animation-video-count">Explore the second generator for upside-down and mirror-looking digital magic squares.</p><span class="open">Open generator <span aria-hidden="true">↗</span></span></a>
 <a class="animation-card" href="https://magic-squares.ijtaneja.chatgpt.site/generators/upside-down-magic-squares-generator.html"><span class="number">18</span><h5>Upside-Down Magic Squares Generator</h5><p class="animation-video-count">Generate digital magic squares with upside-down symmetry using the dedicated generator.</p><span class="open">Open generator <span aria-hidden="true">↗</span></span></a>
 <a class="animation-card" href="https://magic-squares.ijtaneja.chatgpt.site/generators/even-order-6x6-8x8-upside-down-mirror-generator.html"><span class="number">19</span><h5>Orders 6×6 and 8×8 Upside-Down &amp; Mirror Generator</h5><p class="animation-video-count">Construct higher-order digital magic squares with upside-down and mirror-looking behavior.</p><span class="open">Open generator <span aria-hidden="true">↗</span></span></a>
 </div></section>
-<section class="animation-subgroup" aria-labelledby="fam0-5"><h4 id="fam0-5" class="animation-subgroup-title">Water Reflection, Upside-down and Mirror Looking: Orders 3–25</h4><div class="animation-card-grid">
+<section class="animation-subgroup c6" aria-labelledby="fam0-5"><h4 id="fam0-5" class="animation-subgroup-title">Water Reflection, Upside-down and Mirror Looking: Orders 3–25</h4><div class="animation-card-grid">
 <a class="animation-card" href="https://magic-squares.ijtaneja.chatgpt.site/water-reflection-plates/"><span class="number">20</span><h5>Water Reflection Plates · Orders 3–25</h5><span class="open">Choose an order <span aria-hidden="true">↗</span></span></a>
 <a class="animation-card" href="https://magic-squares.ijtaneja.chatgpt.site/upside-down-plates/"><span class="number">21</span><h5>Upside-Down Plates · Orders 3–25</h5><span class="open">Choose an order <span aria-hidden="true">↗</span></span></a>
 <a class="animation-card" href="https://magic-squares.ijtaneja.chatgpt.site/combined-reflection-plates/"><span class="number">22</span><h5>Water Reflection, Upside-Down and Mirror Looking Plates · Orders 3–25</h5><span class="open">Choose an order <span aria-hidden="true">↗</span></span></a>
 </div></section>
-<section class="animation-subgroup" aria-labelledby="fam0-6"><h4 id="fam0-6" class="animation-subgroup-title">Water Reflection Cubes for Orders 3–25</h4><div class="animation-card-grid">
+<section class="animation-subgroup c7" aria-labelledby="fam0-6"><h4 id="fam0-6" class="animation-subgroup-title">Water Reflection Cubes for Orders 3–25</h4><div class="animation-card-grid">
 <a class="animation-card" href="https://magic-squares.ijtaneja.chatgpt.site/water-reflection-cubes/"><span class="number">23</span><h5>Water Reflection Cubes · Orders 3–25</h5><span class="open">Choose an order <span aria-hidden="true">↗</span></span></a>
 </div></section>
 </section>
 <section class="card animation-family" aria-labelledby="fam1"><h4 class="animation-family-title" id="fam1">Algebraic Magic Squares</h4>
-<section class="animation-subgroup"><div class="animation-card-grid">
+<section class="animation-subgroup c0"><div class="animation-card-grid">
 <a class="animation-card" href="https://magic-squares.ijtaneja.chatgpt.site/generators/reduced-entries-magic-squares-part-1-orders-3-6.html"><span class="number">24</span><h5>Reduced Entries Magic Squares Generator Orders 3–6</h5><p class="animation-video-count">Choose a construction and its parameters, then explore the algebraic square and verification sums.</p><span class="open">Open generator <span aria-hidden="true">↗</span></span></a>
 <a class="animation-card" href="https://magic-squares.ijtaneja.chatgpt.site/generators/reduced-entries-magic-squares-part-2-orders-7-8.html"><span class="number">25</span><h5>Reduced Entries Magic Squares Generator Orders 7–8</h5><p class="animation-video-count">Choose a construction and its parameters, then explore the algebraic square and verification sums.</p><span class="open">Open generator <span aria-hidden="true">↗</span></span></a>
 <a class="animation-card" href="https://magic-squares.ijtaneja.chatgpt.site/generators/reduced-entries-magic-squares-part-3-orders-9-10.html"><span class="number">26</span><h5>Reduced Entries Magic Squares Generator Orders 9–10</h5><p class="animation-video-count">Choose a construction and its parameters, then explore the algebraic square and verification sums.</p><span class="open">Open generator <span aria-hidden="true">↗</span></span></a>
@@ -166,7 +195,7 @@ header{grid-template-columns:minmax(0,1fr) 360px;min-height:400px}
 </div></section>
 </section>
 <section class="card animation-family" aria-labelledby="fam2"><h4 class="animation-family-title" id="fam2">Spinning digital magic cubes</h4>
-<section class="animation-subgroup"><div class="animation-card-grid">
+<section class="animation-subgroup c1"><div class="animation-card-grid">
 <a class="animation-card" href="https://magic-squares.ijtaneja.chatgpt.site/digital-cubes/order-3.html"><span class="number">28</span><h5>Order 3</h5><p class="animation-video-count">Four digital cubes</p><span class="open">Open digital collection <span aria-hidden="true">↗</span></span></a>
 <a class="animation-card" href="https://magic-squares.ijtaneja.chatgpt.site/digital-cubes/order-4.html"><span class="number">29</span><h5>Order 4</h5><p class="animation-video-count">Four digital cubes</p><span class="open">Open digital collection <span aria-hidden="true">↗</span></span></a>
 <a class="animation-card" href="https://magic-squares.ijtaneja.chatgpt.site/digital-cubes/order-5.html"><span class="number">30</span><h5>Order 5</h5><p class="animation-video-count">Four digital cubes</p><span class="open">Open digital collection <span aria-hidden="true">↗</span></span></a>
@@ -175,22 +204,22 @@ header{grid-template-columns:minmax(0,1fr) 360px;min-height:400px}
 </div></section>
 </section>
 <section class="card animation-family" aria-labelledby="fam3"><h4 class="animation-family-title" id="fam3">Spinning Magic Faces, Pillars and Magic Cubes</h4>
-<section class="animation-subgroup"><div class="animation-card-grid">
+<section class="animation-subgroup c2"><div class="animation-card-grid">
 <a class="animation-card" href="https://magic-squares.ijtaneja.chatgpt.site/multi-face-cubes/Spinning-Magic-Faces-and-Pillars-Orders-3-to-6-final.html"><span class="number">33</span><h5>Spinning Magic Faces and Pillars</h5><span class="open">Open interactive presentation <span aria-hidden="true">↗</span></span></a>
 </div></section>
 </section>
 <section class="card animation-family" aria-labelledby="fam4"><h4 class="animation-family-title" id="fam4">Multi-Faces Rotatable Magic Cubes</h4>
-<section class="animation-subgroup"><div class="animation-card-grid">
+<section class="animation-subgroup c3"><div class="animation-card-grid">
 <a class="animation-card" href="https://magic-squares.ijtaneja.chatgpt.site/multi-face-cubes/combined/six-face-rotating-magic-cubes-orders-3-12.html"><span class="number">34</span><h5>Combined Animations · Orders 3–12</h5><span class="open">Open animations <span aria-hidden="true">↗</span></span></a>
 </div></section>
 </section>
 <section class="card animation-family" aria-labelledby="fam5"><h4 class="animation-family-title" id="fam5">6 to 48 Faces Rotating Cubes</h4>
-<section class="animation-subgroup"><div class="animation-card-grid">
+<section class="animation-subgroup c4"><div class="animation-card-grid">
 <a class="animation-card" href="https://magic-squares.ijtaneja.chatgpt.site/multi-face-cubes/styles/6-Face-Magic-Cubes-Orders-3-12.html"><span class="number">35</span><h5>Magic Cubes · Orders 3–12</h5><span class="open">Open animations <span aria-hidden="true">↗</span></span></a>
 </div></section>
 </section>
 <section class="card animation-family" aria-labelledby="fam6"><h4 class="animation-family-title" id="fam6">Bimagic Squares</h4>
-<section class="animation-subgroup"><div class="animation-card-grid">
+<section class="animation-subgroup c5"><div class="animation-card-grid">
 <a class="animation-card" href="https://magic-squares.ijtaneja.chatgpt.site/generators/Taneja-Bimagic-Multiples7-Generator.html"><span class="number">36</span><h5>Multiples of 7 and 49</h5><p class="animation-video-count">Construct blockwise bimagic squares using the order-49 and order-343 layouts.</p><span class="open">Open generator <span aria-hidden="true">↗</span></span></a>
 <a class="animation-card" href="https://magic-squares.ijtaneja.chatgpt.site/generators/Taneja-Bimagic-Multiples8-Generator.html"><span class="number">37</span><h5>Multiples of 8</h5><p class="animation-video-count">Construct normal bimagic squares with equal ordinary sums in every aligned 8×8 magic block.</p><span class="open">Open generator <span aria-hidden="true">↗</span></span></a>
 <a class="animation-card" href="https://magic-squares.ijtaneja.chatgpt.site/generators/Taneja-Bimagic-Multiples9-Generator.html"><span class="number">38</span><h5>Multiples of 9</h5><p class="animation-video-count">Build bimagic squares from 9×9 bimagic blocks and inspect the equal-total 3×3 regions.</p><span class="open">Open generator <span aria-hidden="true">↗</span></span></a>
@@ -205,7 +234,7 @@ header{grid-template-columns:minmax(0,1fr) 360px;min-height:400px}
 </div></section>
 </section>
 <section class="card animation-family" aria-labelledby="fam7"><h4 class="animation-family-title" id="fam7">Useful Generators and Checkers</h4>
-<section class="animation-subgroup"><div class="animation-card-grid">
+<section class="animation-subgroup c6"><div class="animation-card-grid">
 <a class="animation-card" href="https://magic-squares.ijtaneja.chatgpt.site/generators/numbers-in-words-factorization-roman.html"><span class="number">47</span><h5>Numbers in Words, Prime Factorization &amp; Roman Numerals</h5><p class="animation-video-count">Convert natural numbers into words, prime factorizations and Roman-numeral representations.</p><span class="open">Open generator <span aria-hidden="true">↗</span></span></a>
 <a class="animation-card" href="https://magic-squares.ijtaneja.chatgpt.site/generators/prime-magic-square-block-checker.html"><span class="number">48</span><h5>Prime Magic Square and Block Checker</h5><p class="animation-video-count">Verify prime magic squares, internal blocks and concentric structures, then create publication-style Excel reports with selectable block coloring.</p><span class="open">Open checker <span aria-hidden="true">↗</span></span></a>
 <a class="animation-card" href="https://magic-squares.ijtaneja.chatgpt.site/generators/Prime-Magic-Block-Checker-Deep-Concentric-Colors-2.html"><span class="number">49</span><h5>Prime Magic Block Checker — Deep Concentric Colors</h5><p class="animation-video-count">Verify prime magic squares, internal blocks and deep concentric structures with colored reports.</p><span class="open">Open checker <span aria-hidden="true">↗</span></span></a>
@@ -217,7 +246,7 @@ header{grid-template-columns:minmax(0,1fr) 360px;min-height:400px}
 </div></section>
 </section>
 <section class="card animation-family" aria-labelledby="fam8"><h4 class="animation-family-title" id="fam8">Name and Birth Date Numerology</h4>
-<section class="animation-subgroup"><div class="animation-card-grid">
+<section class="animation-subgroup c7"><div class="animation-card-grid">
 <a class="animation-card" href="https://magic-squares.ijtaneja.chatgpt.site/generators/name-birth-date-numerology.html"><span class="number">55</span><h5>Name and Birth Date Numerology Generator</h5><p class="animation-video-count">Calculate Life Path, Expression, Birthday, and Personal Year numbers with each calculation shown.</p><span class="open">Open generator <span aria-hidden="true">↗</span></span></a>
 </div></section>
 </section>
