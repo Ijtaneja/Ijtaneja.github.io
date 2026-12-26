@@ -75,7 +75,7 @@ const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=t=>{t=clamp(t);return t*
 const rgba=(c,a=1)=>`rgba(${c[0]*255|0},${c[1]*255|0},${c[2]*255|0},${a})`;
 let GT=0;
 function rr(X,Y,w,h,r){x.beginPath();x.roundRect(X,Y,w,h,r)}
-function text(s,X,Y,size,col=NAVY,o={}){if((o.a??1)<=0.003)return;x.save();x.font=(o.it?'italic ':'')+(o.b?'700 ':'400 ')+size+'px '+FONT;x.textAlign=o.al||'left';x.textBaseline='alphabetic';x.fillStyle=rgba(col,o.a??1);x.fillText(s,X,Y);x.restore()}
+function text(s,X,Y,size,col=NAVY,o={}){if((o.a??1)<=0.003)return;x.save();const fnt=z=>(o.it?'italic ':'')+(o.b?'700 ':'400 ')+z+'px '+FONT;x.font=fnt(size);if(o.mw){let z=size;while(z>10&&x.measureText(s).width>o.mw){z*=.96;x.font=fnt(z)}}x.textAlign=o.al||'left';x.textBaseline='alphabetic';x.fillStyle=rgba(col,o.a??1);x.fillText(s,X,Y);x.restore()}
 function numtext(s,X,Y,size,a=1){text(s,X+3,Y+4,size,[.02,.04,.12],{b:1,al:'center',a:.55*a});text(s,X,Y,size,[1,1,1],{b:1,al:'center',a})}
 function recessed(X,Y,w,h,r,top=[.93,.95,.99],bot=[.80,.85,.93]){const g=x.createLinearGradient(X,Y,X,Y+h);g.addColorStop(0,rgba(top));g.addColorStop(1,rgba(bot));rr(X,Y,w,h,r);x.fillStyle=g;x.fill();
  x.save();rr(X,Y,w,h,r);x.clip();for(let k=0;k<14;k++){rr(X+5,Y+5,w,h,r);x.lineWidth=2+3*k;x.strokeStyle='rgba(13,25,64,.045)';x.stroke()}
@@ -125,7 +125,7 @@ function innerSets(q,t){const n=q.n,a=t,b=n-t,r=[];for(let i=a;i<b;i++){const c=
 const V=(q,cs)=>cs.map(([i,j])=>q.T[i][j]);const key=(q,cs)=>new Set(cs.map(([i,j])=>i*q.n+j));
 // ---------- scenes ----------
 const SC={};
-SC.card=(t,D,s)=>{bg(false);recessed(260,200,W-520,H-400,40);s.lines.forEach((L,k)=>text(L[0],W/2,L[1],L[2],L[3],{b:L[4],it:L[5],al:'center',a:ease((t-.7*k)/.8)}))};
+SC.card=(t,D,s)=>{bg(false);recessed(260,200,W-520,H-400,40);s.lines.forEach((L,k)=>text(L[0],W/2,L[1],L[2],L[3],{b:L[4],it:L[5],al:'center',a:ease((t-.7*k)/.8),mw:W-520-90}))};
 SC.morph=(t,D,s)=>{const q=s.q,n=q.n;bg();const u=ease((t-1.5)/(D-4));const G=q.G0.map((r,i)=>r.map((p,j)=>[p[0]+(q.G[i][j][0]-p[0])*u,p[1]+(q.G[i][j][1]-p[1])*u]));
  for(let i=0;i<n;i++)for(let j=0;j<n;j++)q.fill(G,i,j,.35+.65*u);q.lines(G);q.frame();if(u>.999)q.bends();
  for(let i=0;i<n;i++)for(let j=0;j<n;j++){if(u<.999){const c=q.cell(G,i,j).map(p=>q.P(p));const cx=sum(c.map(p=>p[0]))/4,cy=sum(c.map(p=>p[1]))/4;const ar=q.area(G,i,j);const fs=Math.min(q.e.big*.62,Math.max(14,Math.sqrt(ar)/q.L*SZ*.34));numtext(String(Math.round(ar)),cx,cy+fs*.33,fs)}else q.number(i,j,String(q.T[i][j]))}
