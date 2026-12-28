@@ -160,7 +160,7 @@ header h1,header>p{padding-right:140px}
 <aside class="card"><b class="status" id="status"></b><h2 id="title"></h2><div id="why"></div><p class="why" id="count"></p>
 <h3 id="legH">Square sums used</h3><div class="legend" id="legend"></div><h3 id="ordH">Order</h3><p class="pathText" id="pathText"></p><h3>Neighbour verification</h3><div class="checks" id="checks"></div></aside></section>
 <div class="ptitle"><span class="pno">3</span>About <small>— why some sets are impossible, and references</small></div>
-<section class="card about"><p><b>Impossible sets.</b> If every sum of two numbers of the set leaves a remainder that no k-th power can leave, no circle exists — for example, 1, 4, 7, 10, … always add up to 3m + 2, and no square has that form. A number with fewer than two partners also makes a closed circle impossible. The generator says “impossible” only when it is proved; otherwise it reports that the time limit was reached.</p>
+<section class="card about"><p><b>Impossible sets.</b> If every sum of two numbers of the set leaves a remainder that no k-th power can leave, no circle exists — for example, 1, 4, 7, 10, … always add up to 3m + 2, and no square has that form. A number with fewer than two partners also makes a closed circle impossible. The generator says “impossible” only when it is proved; otherwise it reports that the time limit was reached. <b>Large sets</b> (120 numbers or more, such as 1, 2, …, 473 with cubes) use a fast search instead: a path is grown at random, always to the neighbour with the fewest free partners, and when it gets stuck its end is rotated (part of the path is reversed) until every number is used and the circle closes. It finds circles quickly but cannot list all of them or prove that none exists.</p>
 <p><b>Free circles and the start chain.</b> The chain begins with the first number and each next number is the next power minus the previous number: 1, 3, 6, 10, … (the triangular numbers) for squares and 1, 7, 20, 44, 81, … for cubes, so that the first sums are 2<sup>k</sup>, 3<sup>k</sup>, 4<sup>k</sup>, … in order. The remaining numbers are searched so that the circle closes back to the first number, with all numbers different.</p>
 <p><b>References.</b> K. Srinivasa Raghava, picture of a square-sum circle (1, 3, 6, …, 35) and a cube-sum circle (1, 7, 20, …, 215) with 19 numbers each. Facebook post: <a href="https://www.facebook.com/photo?fbid=4678263825652342&amp;set=a.104229213055849" target="_blank" rel="noopener">facebook.com/photo?fbid=4678263825652342</a>. · Inder J. Taneja, <a href="https://taneja-mathematical-generators.ijtaneja.chatgpt.site/generators/square-sum-cycle-path-generator" target="_blank" rel="noopener">Square-Sum Cycle &amp; Open-Path Generator: Multiple Solutions</a>.</p></section>
 <footer><div class="fname">Inder J. Taneja Mathematical Generators</div>
@@ -190,6 +190,7 @@ function runSet(m){const N=m.nums,k=m.k,n=N.length,T0=Date.now();const adj=N.map
  // connectivity
  const seen=new Uint8Array(n),st=[0];seen[0]=1;while(st.length){const u=st.pop();for(const v of adj[u])if(!seen[v]){seen[v]=1;st.push(v)}}
  if(seen.some(x=>!x)){postMessage({done:1,count:0,complete:1,reason:'conn'});return}
+ if(n>=(m.big||120)){heur(N,adj,n,cyc,m,T0);return}
  const used=new Uint8Array(n),path=[];let count=0,nodes=0,timed=false;
  function free(u){let c=0;for(const v of adj[u])if(!used[v])c++;return c}
  function prune(end,start){for(let w=0;w<n;w++){if(used[w])continue;let c=0;for(const v of adj[w])if(!used[v]||v==end||(cyc&&v==start))c++;if(c<(cyc?2:1))return true}return false}
@@ -203,6 +204,21 @@ function runSet(m){const N=m.nums,k=m.k,n=N.length,T0=Date.now();const adj=N.map
  let forced=false,starts;if(cyc){let s=0;for(let i=1;i<n;i++)if(deg[i]<deg[s])s=i;starts=[s]}else{const o=[];N.forEach((v,i)=>{if(deg[i]==1)o.push(i)});forced=o.length>0;starts=o.length?[o[0]]:N.map((v,i)=>i).sort((a,b)=>deg[a]-deg[b]||N[a]-N[b])}
  for(const s of starts){used[s]=1;path.push(s);rec();path.pop();used[s]=0;if(count>=m.max||stop||timed)break}
  postMessage({done:1,count,complete:!(timed||stop||count>=m.max),stopped:stop,timed,nodes,ms:Date.now()-T0})}
+function heur(N,adj,n,cyc,m,T0){const A=adj.map(a=>new Set(a));let sd=(T0^0x9e3779b9)>>>0||7;const rng=()=>{sd^=sd<<13;sd>>>=0;sd^=sd>>>17;sd^=sd<<5;sd>>>=0;return sd/4294967296};
+ const keys=new Set();let count=0,nodes=0,timed=false;
+ function key(q){q=q.map(i=>N[i]);if(cyc){const i0=q.indexOf(Math.min(...q));q=q.slice(i0).concat(q.slice(0,i0));if(q[1]>q[n-1])q=[q[0]].concat(q.slice(1).reverse())}else if(q[0]>q[n-1])q=q.slice().reverse();return q}
+ while(count<m.max&&!stop){if(Date.now()-T0>m.time){timed=true;break}
+  const pos=new Int32Array(n).fill(-1),P=[];const s0=Math.floor(rng()*n);P.push(s0);pos[s0]=0;
+  for(let step=0;step<400000;step++){nodes++;if((nodes&16383)==0&&Date.now()-T0>m.time){timed=true;break}
+   const v=P[P.length-1];
+   if(P.length==n&&(!cyc||A[v].has(P[0]))){const q=key(P),kk=q.join(',');if(!keys.has(kk)){keys.add(kk);count++;postMessage({sol:q,count})}break}
+   let best=-1,bd=1e9;for(const w of adj[v])if(pos[w]<0){let d=0;for(const x of adj[w])if(pos[x]<0)d++;d+=rng()*0.9;if(d<bd){bd=d;best=w}}
+   if(best>=0){pos[best]=P.length;P.push(best);continue}
+   const c=[];for(const u of adj[v])if(pos[u]>=0&&pos[u]<P.length-2)c.push(u);
+   if(!c.length||rng()<0.02){P.reverse();for(let i=0;i<P.length;i++)pos[P[i]]=i;continue}
+   let a=pos[c[Math.floor(rng()*c.length)]]+1,b=P.length-1;while(a<b){const t=P[a];P[a]=P[b];P[b]=t;pos[P[a]]=a;pos[P[b]]=b;a++;b--}}
+  if(timed)break}
+ postMessage({done:1,count,complete:false,heur:1,timed,stopped:stop,nodes,ms:Date.now()-T0})}
 function runFree(m){const k=m.k,L=m.L,T0=Date.now();let M=m.M;const sols=[];let nodes=0,timed=false;
  function search(M,limit){const P=[];for(let b=1;;b++){const q=Math.pow(b,k);if(q>2*M)break;P.push(q)}const isP=new Set(P);
   const x=new Array(L),used=new Set();x[0]=m.x1;used.add(m.x1);const ch=m.chain;let found=[];
@@ -252,7 +268,7 @@ document.querySelectorAll('.presets .chip').forEach(b=>b.onclick=()=>{PRE[b.data
 /* ---------- run ---------- */
 function notice(s,cls){const n=$('notice');n.className='notice '+(cls||'');n.innerHTML='<span>'+s+'</span>'}
 $('go').onclick=()=>{SOL=[];cur=-1;let msg;
- if(mode=='set'){const N=setNums(),k=+$('sk').value;if(N.length<3||N.length>400){notice('Please give between 3 and 400 numbers.','bad');return}
+ if(mode=='set'){const N=setNums(),k=+$('sk').value;if(N.length<3||N.length>1000){notice('Please give between 3 and 1000 numbers.','bad');return}
   lastK=k;lastWant=$('want').value;msg={mode:'set',nums:N,k,want:lastWant,max:+$('smax').value,time:1000*+$('stime').value};
   notice(`Searching ${lastWant=='cycle'?'closed circles':'open paths'} of ${N.length} numbers (${N[0]}, …, ${N[N.length-1]}) with neighbour sums = ${PWS[k]} …`)}
  else{const k=+$('fk').value,L=+$('fl').value,M=+$('fm').value,ch=chainOf(),x1=ch[0];if(L<3||L>80){notice('The circle must have 3 to 80 numbers.','bad');return}
@@ -269,6 +285,7 @@ function finish(d,m){const n=SOL.length,k=m.k,what=m.mode=='set'?(m.want=='cycle
  if(d.reason=='deg'){notice(`<b>Impossible — proved.</b> ${d.low.slice(0,20).join(', ')}${d.low.length>20?', …':''} ${d.low.length==1?'has':'have'} ${d.need==2?'fewer than two partners':'no partner'} whose sum is a ${PW[k]}.`,'bad');return}
  if(d.reason=='ends'){notice(`<b>Impossible — proved.</b> ${d.low.join(', ')} have only one partner each, but an open path has only two ends.`,'bad');return}
  if(d.reason=='conn'){notice(`<b>Impossible — proved.</b> The numbers split into separate groups that never add up to a ${PW[k]} across groups.`,'bad');return}
+ if(d.heur){if(!n){notice(`No ${what} found by the fast search for large sets within the time limit — try a longer time. (For large sets this search cannot prove that none exists.)`,'bad');return}notice(`✓ <b>${n}</b> ${what}${n==1?'':'s'} found by the fast search for large sets (${m.nums.length} numbers: random extension with rotations). Different runs can give different ${what}s; this search does not list all of them or count them.`,'ok');solBar();countLine(d);return}
  if(!n){notice(d.timed?`No ${what} found within the time limit — try a longer time${m.mode=='free'?' or a larger largest number':''}.`:`<b>No ${what} exists</b> for these settings (complete search).`,'bad');return}
  let s=`✓ <b>${n}</b> ${what}${n==1?'':'s'} found`;s+=d.complete?(n==1?' — this is the only one.':' — this is the complete list.'):(d.timed?' (time limit reached — there may be more).':' (list limit reached — there are more).');
  if(d.best)s+=` Smallest possible largest number: <b>${d.best}</b>.`;if(m.mode=='free'&&!m.smallest&&n>1)s+=' Sorted by the largest number used.';notice(s,'ok');solBar();countLine(d)}
@@ -290,6 +307,14 @@ function show(i){cur=i;const v=SOL[i],k=lastK,cyc=lastWant=='cycle',n=v.length;$
  $('checks').innerHTML=sums.map((s,j)=>`<div id="ck${j}"><span>${v[j]} + ${v[(j+1)%n]}</span><b style="color:${col(s,k)}">= ${s} = ${iroot(s,k)}${SUP[k]} ✓</b></div>`).join('');
  draw($('auto').checked)}
 /* ---------- figure ---------- */
+function denseSVG(ri,v,k,cyc,R,C){const n=v.length,g=GL[k]||GL[2],span=cyc?2*Math.PI:2*Math.PI*.96,a0=-Math.PI/2+(2*Math.PI-span)/2,st=span/(cyc?n:n-1),ang=i=>a0+i*st,fs=Math.min(15,R*st/1.25),pt=(a,rr)=>[C+rr*Math.cos(a),C+rr*Math.sin(a)];let o='';
+ const rot=(a,x,y,txt,anc,size,fill,w)=>{let d=a*180/Math.PI,an=anc;if(Math.cos(a)<0){d+=180;an=anc=='end'?'start':'end'}return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" transform="rotate(${d.toFixed(2)} ${x.toFixed(1)} ${y.toFixed(1)})" text-anchor="${an}" dominant-baseline="central" font-size="${size.toFixed(1)}" font-weight="${w}" fill="${fill}" font-family="Arial,Helvetica,sans-serif">${txt}</text>`};
+ o+=`<circle cx="${C}" cy="${C}" r="${(R+4).toFixed(1)}" fill="none" stroke="#e6d3a4" stroke-width="1"/><circle cx="${C}" cy="${C}" r="${(R-fs*3.4).toFixed(1)}" fill="none" stroke="#d8c08a" stroke-width="1"/>`;
+ const m=cyc?n:n-1;
+ for(let i=0;i<m;i++){const j=(i+1)%n,s=v[i]+v[j],c=col(s,k),p=ang(i),q=p+st,[x1,y1]=pt(p+st*.08,R+4),[x2,y2]=pt(q-st*.08,R+4),[lx,ly]=pt(p+st/2,R+12);
+  o+=`<g class="ed" id="e${ri}_${i}"><path d="M${x1.toFixed(1)} ${y1.toFixed(1)} A${R+4} ${R+4} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" pathLength="1" fill="none" stroke="${c}" stroke-width="${Math.max(3,fs*.4).toFixed(1)}" stroke-linecap="butt"/></g><g class="pl">${rot(p+st/2,lx,ly,iroot(s,k)+SUP[k],'start',fs*.78,c,700)}</g>`}
+ v.forEach((x,i)=>{const a=ang(i),[X,Y]=pt(a,R-5),end=!cyc&&(i===0||i===n-1)||x===v[0];o+=`<g class="nd" id="n${ri}_${i}">${rot(a,X,Y,x,'end',fs,end?'#b0452a':g[6],700)}</g>`});
+ return o}
 function ringSVG(two,ri,v,k,cyc,R,t,C,inner){const n=v.length,g=GL[k]||GL[2],fs=Math.max(7,Math.round(t*.5)),rc=t*.62;let o='';
  const span=cyc?2*Math.PI:2*Math.PI*.9,a0=-Math.PI/2+(2*Math.PI-span)/2,ang=i=>a0+i*span/(cyc?n:Math.max(1,n-1));const pt=(a,rr)=>[C+rr*Math.cos(a),C+rr*Math.sin(a)];
  const eq=n<=26&&t>=22,showPill=n<=150,m=cyc?n:n-1;
@@ -309,11 +334,12 @@ function maxPair(v,cyc){let mx=-1,mi=0;const n=v.length;for(let j=0;j<(cyc?n:n-1
 function svgOf(){const R1={v:SOL[cur],k:lastK,cyc:lastWant=='cycle'};const rings=RING2?[RING2,R1]:[R1];
  const tOf=n=>n<=24?34:n<=40?30:n<=70?25:n<=120?20:14;
  let o,C,S;
- if(rings.length==1){const n=R1.v.length,t=tOf(n),fsx=Math.max(7,Math.round(t*.5)),mxl=Math.max(...R1.v)*2,wl=(n<=26&&t>=22?(String(mxl).length+5):String(mxl).length)*fsx*.56+fsx*.9,per=2*t+(n<=26?26:10),R=Math.max(270,n*per/(2*Math.PI),n*(wl+12)/(2*Math.PI)+t*(n<=26?1.9:1.5));S=Math.round(2*R+2*t+120);C=S/2;o=ringSVG(false,0,R1.v,R1.k,R1.cyc,R,t,C,false)}
+ if(rings.length==1&&R1.v.length>150){const n=R1.v.length,R=Math.max(420,n*14*1.3/(2*Math.PI));S=Math.round(2*R+150);C=S/2;o=denseSVG(0,R1.v,R1.k,R1.cyc,R,C)}
+ else if(rings.length==1){const n=R1.v.length,t=tOf(n),fsx=Math.max(7,Math.round(t*.5)),mxl=Math.max(...R1.v)*2,wl=(n<=26&&t>=22?(String(mxl).length+5):String(mxl).length)*fsx*.56+fsx*.9,per=2*t+(n<=26?26:10),R=Math.max(270,n*per/(2*Math.PI),n*(wl+12)/(2*Math.PI)+t*(n<=26?1.9:1.5));S=Math.round(2*R+2*t+120);C=S/2;o=ringSVG(false,0,R1.v,R1.k,R1.cyc,R,t,C,false)}
  else{const [A,B]=rings[0].v.length<=rings[1].v.length?[rings[0],rings[1]]:[rings[1],rings[0]];const to=tOf(B.v.length),Ro=Math.max(380,B.v.length*(2*to+24)/(2*Math.PI));
   let Ri=Ro*.6,ti=Math.max(14,Math.min(30,(2*Math.PI*Ri/A.v.length-22)/2));S=Math.round(2*Ro+2*to*(B.v.length<=26?3.2:2.6)+120);C=S/2;o=ringSVG(true,1,A.v,A.k,A.cyc,Ri,ti,C,true)+ringSVG(true,0,B.v,B.k,B.cyc,Ro,to,C,false);rings.splice(0,2,A,B)}
  let h=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${S} ${S}" font-family="Georgia,'Times New Roman',serif"><defs><radialGradient id="bg" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#fffdf6"/><stop offset=".7" stop-color="#f8efd8"/><stop offset="1" stop-color="#efe1bd"/></radialGradient><radialGradient id="glassEnd" cx="38%" cy="32%" r="72%"><stop offset="0" stop-color="#ffffff" stop-opacity=".92"/><stop offset=".45" stop-color="#ffd9cc" stop-opacity=".5"/><stop offset="1" stop-color="#d9674c" stop-opacity=".7"/></radialGradient><linearGradient id="pill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdeaa8"/><stop offset=".5" stop-color="#e9b84e"/><stop offset="1" stop-color="#b9821f"/></linearGradient><linearGradient id="hi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.4" flood-color="#6b4210" flood-opacity=".45"/></filter></defs><rect width="${S}" height="${S}" rx="${S*.04}" fill="url(#bg)"/>`+o;
- const tf=Math.max(22,Math.min(50,S*.042));h+=`<g id="ct">`;
+ const tf=Math.max(22,Math.min(rings.length==1&&R1.v.length>150?80:50,S*.042));h+=`<g id="ct">`;
  if(rings.length==1){const v=R1.v,n=v.length,cyc=R1.cyc,[a,b,mx]=maxPair(v,cyc);
   h+=`<text x="${C}" y="${C-tf*1.3}" text-anchor="middle" font-size="${(tf*.6).toFixed(1)}" font-weight="700" fill="#1f5fb0" letter-spacing="${(tf*.12).toFixed(1)}">${PWT[R1.k]}</text><text x="${C}" y="${C-tf*.15}" text-anchor="middle" font-size="${tf}" font-weight="700" fill="#a8650c" letter-spacing="1">${cyc?'CLOSED CIRCLE':'OPEN PATH'}</text><text x="${C}" y="${C+tf*.75}" text-anchor="middle" font-size="${(tf*.5).toFixed(1)}" font-style="italic" fill="#6b4a1a">${cyc?`last joins first: ${v[n-1]} + ${v[0]} = ${v[n-1]+v[0]}`:`ends ${v[0]} and ${v[n-1]} do not join`}</text><text x="${C}" y="${C+tf*1.65}" text-anchor="middle" font-size="${(tf*.56).toFixed(1)}" font-weight="700" fill="#1f5fb0">largest sum ${a} + ${b} = ${mx} = ${iroot(mx,R1.k)}${SUP[R1.k]}</text>`}
  else{rings.forEach((g,i)=>{const [a,b,mx]=maxPair(g.v,g.cyc),y=C+(i?tf*1.2:-tf*1.25),cc=(GL[g.k]||GL[2])[5];h+=`<text x="${C}" y="${y}" text-anchor="middle" font-size="${(tf*.62).toFixed(1)}" font-weight="700" fill="${cc}" letter-spacing="${(tf*.1).toFixed(1)}">${i?'outer':'inner'} · ${PWT[g.k]}</text><text x="${C}" y="${y+tf*.95}" text-anchor="middle" font-size="${(tf*.78).toFixed(1)}" font-weight="700" fill="#a8650c">${a} + ${b} = ${mx} = ${iroot(mx,g.k)}${SUP[g.k]}</text>`})}
