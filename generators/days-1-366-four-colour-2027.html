@@ -414,12 +414,12 @@ function drawCard(ctx, W, Hh){
   const hor = W > Hh, M = hor ? 70 : 64, hh = hor ? 238 : 372; bevelPanel(ctx, M, M, W - 2 * M, hh, 24);
   ctx.save(); ctx.font = '600 ' + (hor ? 22 : 24) + 'px ' + SERIF; ctx.fillStyle = PC('#7a1f3d'); ctx.textAlign = 'center';
   ctx.fillText(hor ? 'F O U R - C O L O U R   D E S I G N S   ·   D A Y S   O F   T H E   Y E A R   2 0 2 7' : 'F O U R - C O L O U R   D E S I G N S   ·   2 0 2 7', W / 2, M + (hor ? 46 : 58)); ctx.restore();
-  const numFont = '700 ' + (hor ? 112 : 150) + 'px ' + DISP; ctx.font = numFont; const nw = ctx.measureText(String(N)).width;
+  const DSTR = p2(dt.d) + '.' + p2(dt.m) + '.20.27'; const numFont = '700 ' + (hor ? 112 : 150) + 'px ' + DISP; ctx.font = numFont; const nw = ctx.measureText(DSTR).width;
   const pw = nw + (hor ? 90 : 110), ph = hor ? 118 : 160, px = W / 2 - pw / 2, py = M + (hor ? 60 : 84);
   ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 6; const pg = ctx.createLinearGradient(0, py, 0, py + ph); pg.addColorStop(0, PC('#8a2a4b')); pg.addColorStop(.6, PC('#5c1430')); pg.addColorStop(1, PC('#4a0f26')); rr(ctx, px, py, pw, ph, 22); ctx.fillStyle = pg; ctx.fill(); ctx.restore();
   ctx.save(); rr(ctx, px + 4, py + 4, pw - 8, ph - 8, 18); ctx.strokeStyle = 'rgba(243,210,122,.55)'; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
-  goldText(ctx, String(N), W / 2, py + ph * .80, numFont, 'center');
-  engrave(ctx, ordinal(N) + ' day of the year · ' + dt.wd + ', ' + p2(dt.d) + '.' + p2(dt.m) + '.' + YEAR, W / 2, py + ph + (hor ? 44 : 60), 'italic 600 ' + (hor ? 34 : 40) + 'px ' + SERIF, 'center');
+  goldText(ctx, DSTR, W / 2, py + ph * .80, numFont, 'center');
+  engrave(ctx, ordinal(N) + ' day of the year · ' + dt.wd, W / 2, py + ph + (hor ? 44 : 60), 'italic 600 ' + (hor ? 34 : 40) + 'px ' + SERIF, 'center');
   const fh = hor ? 150 : 190, top = M + hh + 30, bottom = Hh - M - fh - (hor ? 30 : 64);
   bevelPanel(ctx, M, top, W - 2 * M, bottom - top, 24);
   const c = cnt(), lines = [0, 1, 2, 3].map(i => [COLS[i + 1], P.labels[i], c[i + 1]]);
